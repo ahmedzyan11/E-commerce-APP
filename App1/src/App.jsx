@@ -14,18 +14,18 @@ import CartContextProvider from './context/cartContext'
 import { Toaster } from 'react-hot-toast'
 import Checkout from './component/Checkout/Checkout'
 import Allorders from './component/Allorders/Allorders'
-
-
+import SearchContextProvider from './context/SearchContext'
+import WishlistContextProvider from './context/WishlistContext'
 
 function App() {
 
 let routers = createBrowserRouter([
-  {path:'' , element:<Layout/> , children:[
-    {index:true , element: <ProtectedRoutes><Products/></ProtectedRoutes>},
+  {path:'/' , element:<Layout/> , children:[
+    {index:true , element:<Products/>},
     {path:'login' , element:<Login/>},
     {path:'register' , element:<Register/>},
-    {path:'brands' , element: <ProtectedRoutes><Brands/></ProtectedRoutes>},
-    {path:'productDetails/:id' , element:<ProtectedRoutes><ProductDetails/></ProtectedRoutes>},
+    {path:'brands' , element:<Brands/>},
+    {path:'productDetails/:id' , element:<ProductDetails/>},
     {path:'carts' , element: <ProtectedRoutes><Carts/></ProtectedRoutes>},
     {path:'checkout/:cartId' , element: <ProtectedRoutes><Checkout/></ProtectedRoutes>},
     {path:'allorders' , element:<ProtectedRoutes><Allorders/></ProtectedRoutes>},
@@ -35,18 +35,29 @@ let routers = createBrowserRouter([
 ])
 
 
-  return (
-    <>
-     <CartContextProvider>
-        <UserContextProvider>
-          <RouterProvider router = {routers}></RouterProvider>
-          <Toaster />       
-        </UserContextProvider>
-     </CartContextProvider>
+return (
+  <>
+    <CartContextProvider>
 
+      <UserContextProvider>
 
-    </>
-  )
+        <SearchContextProvider>
+
+          <WishlistContextProvider>
+
+            <RouterProvider router={routers} />
+
+            <Toaster />
+
+          </WishlistContextProvider>
+
+        </SearchContextProvider>
+
+      </UserContextProvider>
+
+    </CartContextProvider>
+  </>
+)
 }
 
 export default App

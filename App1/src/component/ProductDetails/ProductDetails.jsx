@@ -33,14 +33,14 @@ async function addProductItem(Id){
    
 
   } )
-  .catch( ()=>{} )
+  .catch((error)=>{
+    toast.error("Failed to load product")
+})
  }
  
-
- useEffect( ()=>{
+ useEffect(()=>{
   getProductDetails()
- } , [] )
- 
+},[id])
  
    var settings = {
     dots: true,
@@ -56,7 +56,7 @@ async function addProductItem(Id){
       <div className='w-25'>
         <Slider {...settings}>
             {details?.images.map( (item)=>{
-              return <img src={item} alt='image1234' className="w-100"/>
+              return <img src={item} alt={details?.title} className="w-100"/>
             } )}
         </Slider>
       </div>
@@ -68,7 +68,7 @@ async function addProductItem(Id){
 
         <div className='d-flex flex-wrap justify-content-between my-2' >
         <span>{details?.price} EGP </span>
-        <span> <i className='fas fa-star text-warning '></i> {details?.ratingsQuantity}</span>
+        <span> <i className='fas fa-star text-warning '></i> {details?.ratingsAverage}</span>
         </div>
 
         <button onClick= {()=>{addProductItem(details?.id)}} className='btn btn-info text-white w-100 p-2 '>Add To Cart</button>
